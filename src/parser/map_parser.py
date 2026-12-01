@@ -7,6 +7,7 @@ def validate_metadata_brackets(
     line: str,
     line_number: int
 ) -> None:
+    """Validate metadata brackets in a line."""
     if line.count("[") > 1 or line.count("]") > 1:
         raise ValueError(
             f"Line {line_number}: "
@@ -37,6 +38,7 @@ def parse_connection(
     main_part: str,
     line_number: int
 ) -> Connection:
+    """Parse a connection definition."""
     value = main_part.split(":", 1)[1].strip()
     parts = value.split("-")
 
@@ -62,6 +64,7 @@ def parse_main(
     main_part: str,
     line_number: int
 ) -> Zone:
+    """Parse a zone definition."""
     zone_components = main_part.split()
 
     if len(zone_components) != 4:
@@ -106,6 +109,7 @@ def parse_zone_metadata(
     zone: Zone,
     line_number: int
 ) -> Zone:
+    """Parse and validate zone metadata."""
     parts = metadata_part.split()
 
     if not parts:
@@ -177,7 +181,6 @@ def parse_zone_metadata(
 
             zone.capacity = capacity
 
-
         elif key == "color":
             zone.color = value
         else:
@@ -200,6 +203,7 @@ def parse_connection_metadata(
     connection: Connection,
     line_number: int
 ) -> Connection:
+    """Parse and validate connection metadata."""
     parts = metadata_part.split()
 
     if not parts:
@@ -253,6 +257,7 @@ def parse_connection_metadata(
 
 
 def parse_line(line: str, graph: Graph, line_number: int) -> None:
+    """Parse a line and update the graph."""
     validate_metadata_brackets(line, line_number)
 
     if line.startswith("nb_drones:"):
@@ -349,6 +354,7 @@ def parse_line(line: str, graph: Graph, line_number: int) -> None:
 
 
 def parse_file(filename: str) -> Graph:
+    """Read a map file and build its graph."""
     graph = Graph()
     start_flag = False
     end_flag = False

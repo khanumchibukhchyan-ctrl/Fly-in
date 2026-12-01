@@ -8,7 +8,10 @@ from src.models.zone import Zone, ZoneType
 
 
 class Renderer:
+    """Renders the drone fly-in simulation."""
+
     def __init__(self, graph: Graph, pause_time: float = 0.5) -> None:
+        """Initialize the simulation renderer."""
         self.graph = graph
         self.pause_time = pause_time
         self.fig, self.ax = plt.subplots(figsize=(14, 9), dpi=120)
@@ -17,6 +20,7 @@ class Renderer:
         plt.ion()
 
     def _draw_rainbow_zone(self, zone: Zone) -> None:
+        """Draw a zone with rainbow-colored sections."""
         colors = [
             "red",
             "orange",
@@ -53,6 +57,7 @@ class Renderer:
         self.ax.add_patch(border)
 
     def _resolve_zone_color(self, zone: Zone) -> str:
+        """Determine the display color for a zone."""
         type_colors: dict[ZoneType, str] = {
             ZoneType.NORMAL: "#FFF2B2",
             ZoneType.BLOCKED: "#D6D6D6",
@@ -75,6 +80,7 @@ class Renderer:
         connection: Connection,
         positions: dict[str, tuple[int, int]],
     ) -> None:
+        """Draw a connection and display its capacity."""
         x1, y1 = positions[connection.zone_a]
         x2, y2 = positions[connection.zone_b]
 
@@ -101,6 +107,7 @@ class Renderer:
         drones: list[Drone] | None = None,
         turn: int = 0,
     ) -> None:
+        """Render the current map and drone positions."""
         if not plt.fignum_exists(self.fig.number):
             return
 
